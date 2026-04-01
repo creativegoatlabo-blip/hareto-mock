@@ -1,0 +1,964 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hareto - Product Mock Samples</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: 'Hiragino Sans', 'Noto Sans JP', sans-serif; background: #F7F4F0; color: #2C2C2C; }
+
+  /* Colors */
+  :root {
+    --navy: #1A1F2E;
+    --navy-light: #252B3D;
+    --gold: #C9956B;
+    --gold-light: #D4A574;
+    --cream: #F7F4F0;
+    --cream-dark: #EDE8E2;
+    --text: #2C2C2C;
+    --text-muted: #6B7280;
+    --text-light: #9CA3AF;
+    --white: #FFFFFF;
+    --accent: #B85C3A;
+  }
+
+  /* Header */
+  .header {
+    background: var(--navy);
+    padding: 40px 0 30px;
+    text-align: center;
+  }
+  .header h1 {
+    font-family: Georgia, serif;
+    font-size: 48px;
+    color: var(--white);
+    letter-spacing: 4px;
+  }
+  .header p {
+    color: var(--gold-light);
+    font-size: 16px;
+    margin-top: 8px;
+  }
+  .header .subtitle {
+    color: var(--text-light);
+    font-size: 12px;
+    margin-top: 16px;
+    letter-spacing: 2px;
+  }
+
+  /* Section */
+  .section {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 50px 24px;
+  }
+  .section-label {
+    font-size: 12px;
+    color: var(--gold);
+    letter-spacing: 3px;
+    font-weight: 700;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+  .section-title {
+    font-family: Georgia, serif;
+    font-size: 28px;
+    color: var(--text);
+    margin-bottom: 6px;
+  }
+  .section-desc {
+    font-size: 14px;
+    color: var(--text-muted);
+    margin-bottom: 30px;
+  }
+  .gold-bar {
+    width: 60px;
+    height: 3px;
+    background: var(--gold);
+    margin: 12px 0 24px;
+  }
+
+  /* X (Twitter) Style Posts */
+  .sns-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    max-width: 600px;
+    margin: 0 auto;
+    border: 1px solid #2F3336;
+    border-radius: 16px;
+    overflow: hidden;
+  }
+  .sns-card {
+    background: #000000;
+    padding: 12px 16px;
+    border-bottom: 1px solid #2F3336;
+    display: flex;
+    gap: 12px;
+  }
+  .sns-card:last-child { border-bottom: none; }
+  .sns-avatar {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: var(--navy);
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: Georgia, serif;
+    font-size: 14px;
+    color: var(--gold);
+    font-weight: 700;
+  }
+  .sns-main { flex: 1; min-width: 0; }
+  .sns-header {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    margin-bottom: 4px;
+  }
+  .sns-name {
+    font-size: 15px;
+    font-weight: 700;
+    color: #E7E9EA;
+  }
+  .sns-verified {
+    width: 18px;
+    height: 18px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: #1D9BF0;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+  .sns-verified svg { width: 12px; height: 12px; fill: white; }
+  .sns-handle {
+    font-size: 15px;
+    color: #71767B;
+  }
+  .sns-time {
+    font-size: 15px;
+    color: #71767B;
+  }
+  .sns-text {
+    font-size: 15px;
+    line-height: 1.6;
+    color: #E7E9EA;
+    margin-bottom: 12px;
+    white-space: pre-line;
+  }
+  .sns-image-placeholder {
+    width: 100%;
+    aspect-ratio: 600 / 327;
+    background-size: cover;
+    background-position: center;
+    border-radius: 16px;
+    overflow: hidden;
+    margin-bottom: 12px;
+    position: relative;
+  }
+  .sns-image-placeholder.chokin { background-image: url('mock_images/sns_couple.jpg'); }
+  .sns-image-placeholder.pottery { background-image: url('mock_images/sns_pottery.jpg'); }
+  .sns-image-placeholder.wagashi { background-image: url('mock_images/sns_wagashi.jpg'); }
+  .sns-overlay {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    padding: 12px;
+    background: linear-gradient(transparent, rgba(0,0,0,0.75));
+    color: white;
+    font-size: 12px;
+    font-weight: 600;
+  }
+  .sns-tags {
+    font-size: 15px;
+    color: #1D9BF0;
+    line-height: 1.5;
+    margin-bottom: 10px;
+  }
+  .sns-actions {
+    display: flex;
+    justify-content: space-between;
+    max-width: 300px;
+    padding-top: 8px;
+  }
+  .sns-action {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 13px;
+    color: #71767B;
+  }
+  .sns-action svg { width: 18px; height: 18px; fill: #71767B; }
+  .sns-meta {
+    font-size: 13px;
+    color: #71767B;
+    margin-top: 12px;
+    padding-top: 12px;
+    border-top: 1px solid #2F3336;
+  }
+  .sns-source {
+    padding: 8px 16px 8px 68px;
+    font-size: 11px;
+    color: #71767B;
+    background: #000;
+    border-bottom: 1px solid #2F3336;
+  }
+  .sns-source:last-child { border-bottom: none; }
+  .hareto-score {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    background: var(--navy-light);
+    color: var(--gold);
+    font-size: 12px;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 12px;
+    margin-left: 8px;
+  }
+
+  /* UGC Frame */
+  .ugc-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+  }
+  .ugc-frame {
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+    position: relative;
+  }
+  .ugc-photo {
+    width: 100%;
+    aspect-ratio: 3 / 4;
+    position: relative;
+    overflow: hidden;
+  }
+  .ugc-photo.birthday { background-image: url('mock_images/ugc_birthday.jpg'); background-size: cover; background-position: center top; }
+  .ugc-photo.anniversary { background-image: url('mock_images/ugc_couple_bg.jpg'); background-size: cover; background-position: center; }
+  .ugc-photo.reward { background-image: url('mock_images/ugc_reward.jpg'); background-size: cover; background-position: center top; }
+
+  /* Slideshow */
+  .slideshow-container {
+    position: absolute;
+    inset: 0;
+    background: #000;
+  }
+  .slideshow-media {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0;
+    transition: opacity 0.8s ease;
+  }
+  .slideshow-media.slideshow-active {
+    opacity: 1;
+  }
+  .slideshow-progress {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: rgba(255,255,255,0.15);
+    z-index: 10;
+  }
+  .slideshow-progress-bar {
+    height: 100%;
+    width: 0%;
+    background: var(--gold);
+    transition: width 0.1s linear;
+  }
+
+  /* Anniversary: 横長写真を上部に配置、下部をデザイン領域に */
+  .ugc-photo.anniversary .ugc-landscape-photo {
+    width: 100%;
+    aspect-ratio: 3 / 2;
+    background-image: url('mock_images/ugc_couple.jpg');
+    background-size: cover;
+    background-position: center;
+  }
+  .ugc-photo.anniversary .ugc-landscape-bottom {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    text-align: center;
+  }
+  .ugc-landscape-bottom .ugc-bottom-occasion {
+    font-family: Georgia, serif;
+    font-size: 20px;
+    color: #5C3A28;
+    font-weight: 700;
+    margin-bottom: 6px;
+    text-shadow: 0 1px 2px rgba(255,255,255,0.3);
+  }
+  .ugc-landscape-bottom .ugc-bottom-detail {
+    font-size: 12px;
+    color: #6B4D3A;
+    letter-spacing: 1px;
+  }
+  .ugc-landscape-bottom .ugc-bottom-logo {
+    font-family: Georgia, serif;
+    font-size: 10px;
+    color: rgba(92,58,40,0.45);
+    letter-spacing: 2px;
+    margin-top: 10px;
+  }
+  .ugc-photo-icon { font-size: 100px; opacity: 0; }
+
+  /* Frame overlays */
+  .ugc-frame-overlay {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+  }
+  .frame-border {
+    position: absolute;
+    inset: 12px;
+    border: 2px solid rgba(255,255,255,0.6);
+    border-radius: 4px;
+  }
+  .frame-top-text {
+    position: absolute;
+    top: 22px;
+    left: 0;
+    right: 0;
+    text-align: center;
+    font-size: 11px;
+    letter-spacing: 3px;
+    color: rgba(255,255,255,0.8);
+    font-weight: 600;
+  }
+  .frame-occasion {
+    position: absolute;
+    bottom: 70px;
+    left: 0;
+    right: 0;
+    text-align: center;
+    font-family: Georgia, serif;
+    font-size: 22px;
+    color: white;
+    text-shadow: 0 2px 8px rgba(0,0,0,0.3);
+    font-weight: 700;
+  }
+  .frame-detail {
+    position: absolute;
+    bottom: 45px;
+    left: 0;
+    right: 0;
+    text-align: center;
+    font-size: 12px;
+    color: rgba(255,255,255,0.85);
+    letter-spacing: 1px;
+  }
+  .frame-logo {
+    position: absolute;
+    bottom: 18px;
+    right: 20px;
+    font-family: Georgia, serif;
+    font-size: 11px;
+    color: rgba(255,255,255,0.5);
+    letter-spacing: 2px;
+  }
+  .frame-deco-birthday .frame-border { border-color: rgba(255,182,193,0.5); }
+  .frame-deco-anniversary .frame-border { border-color: rgba(201,149,107,0.5); }
+  .frame-deco-reward .frame-border { border-color: rgba(255,255,255,0.4); }
+
+  .ugc-caption {
+    padding: 14px 16px;
+    background: var(--white);
+  }
+  .ugc-caption-label {
+    font-size: 10px;
+    color: var(--gold);
+    font-weight: 700;
+    letter-spacing: 1px;
+    margin-bottom: 4px;
+  }
+  .ugc-caption-text {
+    font-size: 12px;
+    color: var(--text-muted);
+    line-height: 1.5;
+  }
+
+  /* Model Course */
+  .course-container {
+    display: grid;
+    grid-template-columns: 1fr 80px 1fr;
+    gap: 20px;
+    align-items: start;
+  }
+  .course-col { }
+  .course-label {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--navy);
+    margin-bottom: 16px;
+    padding-bottom: 8px;
+    border-bottom: 2px solid var(--cream-dark);
+  }
+  .course-label.full { border-color: var(--gold); color: var(--gold); }
+  .course-item {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 6px;
+    padding: 10px 12px;
+    border-radius: 8px;
+    background: var(--white);
+    box-shadow: 0 1px 4px rgba(0,0,0,0.04);
+  }
+  .course-item.blurred {
+    background: var(--cream-dark);
+  }
+  .course-time {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--gold);
+    white-space: nowrap;
+    min-width: 45px;
+  }
+  .course-content {
+    font-size: 13px;
+    color: var(--text);
+    line-height: 1.5;
+  }
+  .course-content.masked {
+    color: var(--text-light);
+    filter: blur(0px);
+  }
+  .course-content .spot-name { font-weight: 600; }
+  .course-content .spot-score {
+    font-size: 11px;
+    color: var(--gold);
+    font-weight: 600;
+  }
+  .course-content .ai-badge {
+    display: inline-block;
+    font-size: 9px;
+    font-weight: 700;
+    background: var(--gold);
+    color: var(--white);
+    padding: 1px 6px;
+    border-radius: 3px;
+    margin-left: 4px;
+  }
+  .course-arrow {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    padding-top: 40px;
+  }
+  .course-arrow-icon {
+    font-size: 36px;
+    color: var(--gold);
+    font-weight: 700;
+  }
+  .course-arrow-price {
+    font-family: Georgia, serif;
+    font-size: 20px;
+    color: var(--gold);
+    font-weight: 700;
+    margin-bottom: 4px;
+  }
+  .course-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--gold);
+    flex-shrink: 0;
+    margin-top: 5px;
+  }
+  .course-dot.user { background: var(--text-light); }
+  .course-line {
+    width: 2px;
+    height: 6px;
+    background: var(--cream-dark);
+    margin-left: 3px;
+  }
+
+  .course-note {
+    margin-top: 24px;
+    padding: 16px 20px;
+    background: var(--navy);
+    border-radius: 10px;
+    color: var(--white);
+    font-size: 13px;
+    line-height: 1.7;
+  }
+  .course-note strong { color: var(--gold); }
+
+  /* Divider */
+  .divider {
+    height: 1px;
+    background: var(--cream-dark);
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  /* Dark section */
+  .section-dark {
+    background: var(--navy);
+    padding: 50px 0;
+  }
+  .section-dark .section-title { color: var(--white); }
+  .section-dark .section-desc { color: var(--text-light); }
+
+  /* Footer */
+  .footer {
+    background: var(--navy);
+    padding: 30px;
+    text-align: center;
+    color: var(--text-muted);
+    font-size: 11px;
+    border-top: 1px solid var(--navy-light);
+  }
+
+  @media (max-width: 768px) {
+    .sns-grid { max-width: 100%; }
+    .ugc-grid { grid-template-columns: 1fr; }
+    .course-container { grid-template-columns: 1fr; }
+    .course-arrow { flex-direction: row; padding: 10px 0; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Header -->
+<div class="header">
+  <h1>Hareto</h1>
+  <p>「ちょっとだけ特別な日」を、もっと簡単に。</p>
+  <div class="subtitle">PRODUCT MOCK SAMPLES</div>
+</div>
+
+<!-- Section 1: SNS Posts -->
+<div class="section">
+  <div class="section-label">SAMPLE 1</div>
+  <h2 class="section-title">AI自動生成 SNS投稿サンプル</h2>
+  <div class="gold-bar"></div>
+  <p class="section-desc">75シーン × エリア × 実在の体験施設。口コミを調査し、AIが投稿テキストと画像構成を自動生成したサンプルです。</p>
+
+  <div class="sns-grid">
+    <!-- Post 1: 鎌倉彫金工房 -->
+    <div class="sns-card">
+      <div class="sns-avatar">H</div>
+      <div class="sns-main">
+        <div class="sns-header">
+          <span class="sns-name">Hareto</span>
+          <span class="sns-verified"><svg viewBox="0 0 24 24"><path d="M22.25 12c0-1.43-.88-2.67-2.19-3.34.46-1.39.2-2.9-.81-3.91s-2.52-1.27-3.91-.81c-.66-1.31-1.91-2.19-3.34-2.19s-2.67.88-3.33 2.19c-1.4-.46-2.91-.2-3.92.81s-1.26 2.52-.8 3.91c-1.31.67-2.2 1.91-2.2 3.34s.89 2.67 2.2 3.34c-.46 1.39-.21 2.9.8 3.91s2.52 1.26 3.91.81c.67 1.31 1.91 2.19 3.34 2.19s2.68-.88 3.34-2.19c1.39.45 2.9.2 3.91-.81s1.27-2.52.81-3.91c1.31-.67 2.19-1.91 2.19-3.34zm-11.71 4.2L6.8 12.46l1.41-1.42 2.26 2.26 4.8-5.23 1.47 1.36-6.2 6.77z"/></svg></span>
+          <span class="sns-handle">@hareto_jp</span>
+          <span class="sns-time"> · 3h</span>
+          <span class="hareto-score">Score 92</span>
+        </div>
+        <p class="sns-text">付き合って3年目の記念日。
+
+「今年はモノじゃなくて、一緒に作ろう」と連れて行ったのが鎌倉のペアリング体験。
+
+最初は乗り気じゃなかった彼女が、磨いてるうちにノリノリに。帰り道ずっと自分の指輪を見てた。</p>
+        <div class="sns-image-placeholder chokin">
+          <div class="sns-overlay">鎌倉彫金工房 ｜ ★4.9（1,500件超）｜ 鎌倉駅徒歩5分</div>
+        </div>
+        <div class="sns-tags">#ちょっと特別な日 #鎌倉デート #ペアリング手作り #鎌倉彫金工房 #付き合って3年</div>
+        <div class="sns-actions">
+          <span class="sns-action"><svg viewBox="0 0 24 24"><path d="M1.751 10c0-4.42 3.584-8 8.005-8h4.366c4.49 0 8.129 3.64 8.129 8.13 0 2.25-.893 4.31-2.457 5.81l-8.054 7.75a.998.998 0 01-1.384-.03l-.072-.074-7.976-7.67C1.454 14.54.75 12.36.75 10z"/></svg> 248</span>
+          <span class="sns-action"><svg viewBox="0 0 24 24"><path d="M4.5 3.88l4.432 4.14-1.364 1.46L5.5 7.55V16c0 1.1.896 2 2 2H13v2H7.5c-2.209 0-4-1.79-4-4V7.55L1.432 9.48.068 8.02 4.5 3.88zM16.5 6H11V4h5.5c2.209 0 4 1.79 4 4v8.45l2.068-1.93 1.364 1.46-4.432 4.14-4.432-4.14 1.364-1.46 2.068 1.93V8c0-1.1-.896-2-2-2z"/></svg> 82</span>
+          <span class="sns-action"><svg viewBox="0 0 24 24"><path d="M8.75 21V3h2v18h-2zM18.2 12l-5.7-5.7 1.4-1.4 7.1 7.1-7.1 7.1-1.4-1.4 5.7-5.7z"/></svg></span>
+        </div>
+        <div class="sns-meta">情報ソース: Google口コミ1,500件 + Instagram + 公式サイト（2026年4月確認）</div>
+      </div>
+    </div>
+
+    <!-- Post 2: 陶芸体験 -->
+    <div class="sns-card">
+      <div class="sns-avatar">H</div>
+      <div class="sns-main">
+        <div class="sns-header">
+          <span class="sns-name">Hareto</span>
+          <span class="sns-verified"><svg viewBox="0 0 24 24"><path d="M22.25 12c0-1.43-.88-2.67-2.19-3.34.46-1.39.2-2.9-.81-3.91s-2.52-1.27-3.91-.81c-.66-1.31-1.91-2.19-3.34-2.19s-2.67.88-3.33 2.19c-1.4-.46-2.91-.2-3.92.81s-1.26 2.52-.8 3.91c-1.31.67-2.2 1.91-2.2 3.34s.89 2.67 2.2 3.34c-.46 1.39-.21 2.9.8 3.91s2.52 1.26 3.91.81c.67 1.31 1.91 2.19 3.34 2.19s2.68-.88 3.34-2.19c1.39.45 2.9.2 3.91-.81s1.27-2.52.81-3.91c1.31-.67 2.19-1.91 2.19-3.34zm-11.71 4.2L6.8 12.46l1.41-1.42 2.26 2.26 4.8-5.23 1.47 1.36-6.2 6.77z"/></svg></span>
+          <span class="sns-handle">@hareto_jp</span>
+          <span class="sns-time"> · 5h</span>
+          <span class="hareto-score">Score 84</span>
+        </div>
+        <p class="sns-text">6歳の誕生日、ケーキの代わりに選んだのは「自分で作るお皿」でした。
+
+娘が真剣な顔でロクロを回して、完成した瞬間の「できた！」は、どんなプレゼントより嬉しそうだった。
+
+焼き上がりは1ヶ月後。届くのが楽しみ。</p>
+        <div class="sns-image-placeholder pottery">
+          <div class="sns-overlay">体験工房はせ陶 ｜ ★4.5 ｜ 長谷駅徒歩3分 ｜ 6歳〜OK</div>
+        </div>
+        <div class="sns-tags">#6歳誕生日 #子連れ鎌倉 #陶芸体験 #はせ陶 #子どもの初めて #Hareto</div>
+        <div class="sns-actions">
+          <span class="sns-action"><svg viewBox="0 0 24 24"><path d="M1.751 10c0-4.42 3.584-8 8.005-8h4.366c4.49 0 8.129 3.64 8.129 8.13 0 2.25-.893 4.31-2.457 5.81l-8.054 7.75a.998.998 0 01-1.384-.03l-.072-.074-7.976-7.67C1.454 14.54.75 12.36.75 10z"/></svg> 512</span>
+          <span class="sns-action"><svg viewBox="0 0 24 24"><path d="M4.5 3.88l4.432 4.14-1.364 1.46L5.5 7.55V16c0 1.1.896 2 2 2H13v2H7.5c-2.209 0-4-1.79-4-4V7.55L1.432 9.48.068 8.02 4.5 3.88zM16.5 6H11V4h5.5c2.209 0 4 1.79 4 4v8.45l2.068-1.93 1.364 1.46-4.432 4.14-4.432-4.14 1.364-1.46 2.068 1.93V8c0-1.1-.896-2-2-2z"/></svg> 156</span>
+          <span class="sns-action"><svg viewBox="0 0 24 24"><path d="M8.75 21V3h2v18h-2zM18.2 12l-5.7-5.7 1.4-1.4 7.1 7.1-7.1 7.1-1.4-1.4 5.7-5.7z"/></svg></span>
+        </div>
+        <div class="sns-meta">情報ソース: Google口コミ + じゃらん + 公式サイト（2026年4月確認）</div>
+      </div>
+    </div>
+
+    <!-- Post 3: 和菓子体験 -->
+    <div class="sns-card">
+      <div class="sns-avatar">H</div>
+      <div class="sns-main">
+        <div class="sns-header">
+          <span class="sns-name">Hareto</span>
+          <span class="sns-verified"><svg viewBox="0 0 24 24"><path d="M22.25 12c0-1.43-.88-2.67-2.19-3.34.46-1.39.2-2.9-.81-3.91s-2.52-1.27-3.91-.81c-.66-1.31-1.91-2.19-3.34-2.19s-2.67.88-3.33 2.19c-1.4-.46-2.91-.2-3.92.81s-1.26 2.52-.8 3.91c-1.31.67-2.2 1.91-2.2 3.34s.89 2.67 2.2 3.34c-.46 1.39-.21 2.9.8 3.91s2.52 1.26 3.91.81c.67 1.31 1.91 2.19 3.34 2.19s2.68-.88 3.34-2.19c1.39.45 2.9.2 3.91-.81s1.27-2.52.81-3.91c1.31-.67 2.19-1.91 2.19-3.34zm-11.71 4.2L6.8 12.46l1.41-1.42 2.26 2.26 4.8-5.23 1.47 1.36-6.2 6.77z"/></svg></span>
+          <span class="sns-handle">@hareto_jp</span>
+          <span class="sns-time"> · 8h</span>
+          <span class="hareto-score">Score 87</span>
+        </div>
+        <p class="sns-text">母の日、花もいいけど「一緒に過ごす90分」を選んだ。
+
+北鎌倉の古民家で、母と並んで和菓子を作る。季節の練り切りは桜と藤の花。自分で点てた抹茶と一緒に「美味しいね」と言い合った時間が、何よりの贈り物だった。</p>
+        <div class="sns-image-placeholder wagashi">
+          <div class="sns-overlay">kominka. ｜ ★4.8 ｜ 北鎌倉駅徒歩6分 ｜ 完全予約制</div>
+        </div>
+        <div class="sns-tags">#母の日 #北鎌倉 #和菓子体験 #kominka #ちょっと特別な日 #Hareto</div>
+        <div class="sns-actions">
+          <span class="sns-action"><svg viewBox="0 0 24 24"><path d="M1.751 10c0-4.42 3.584-8 8.005-8h4.366c4.49 0 8.129 3.64 8.129 8.13 0 2.25-.893 4.31-2.457 5.81l-8.054 7.75a.998.998 0 01-1.384-.03l-.072-.074-7.976-7.67C1.454 14.54.75 12.36.75 10z"/></svg> 371</span>
+          <span class="sns-action"><svg viewBox="0 0 24 24"><path d="M4.5 3.88l4.432 4.14-1.364 1.46L5.5 7.55V16c0 1.1.896 2 2 2H13v2H7.5c-2.209 0-4-1.79-4-4V7.55L1.432 9.48.068 8.02 4.5 3.88zM16.5 6H11V4h5.5c2.209 0 4 1.79 4 4v8.45l2.068-1.93 1.364 1.46-4.432 4.14-4.432-4.14 1.364-1.46 2.068 1.93V8c0-1.1-.896-2-2-2z"/></svg> 103</span>
+          <span class="sns-action"><svg viewBox="0 0 24 24"><path d="M8.75 21V3h2v18h-2zM18.2 12l-5.7-5.7 1.4-1.4 7.1 7.1-7.1 7.1-1.4-1.4 5.7-5.7z"/></svg></span>
+        </div>
+        <div class="sns-meta">情報ソース: Google口コミ + ことりっぷ + 公式サイト（2026年4月確認）</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- Section 2: UGC Frames -->
+<div class="section">
+  <div class="section-label">SAMPLE 2</div>
+  <h2 class="section-title">UGC生成サポートツール — フレームサンプル</h2>
+  <div class="gold-bar"></div>
+  <p class="section-desc">ユーザーが写真をアップロードすると、予約情報に基づいてオケージョン別フレームが自動で提案されます。写真部分は実際のユーザーの体験写真が入ります。</p>
+
+  <div class="ugc-grid">
+    <!-- Birthday Frame -->
+    <div class="ugc-frame">
+      <div class="ugc-photo birthday">
+        <span class="ugc-photo-icon">🎂</span>
+        <div class="ugc-frame-overlay frame-deco-birthday">
+          <div class="frame-border"></div>
+          <div class="frame-top-text">A LITTLE BIT OF HARE</div>
+          <div class="frame-occasion">Happy 6th Birthday!</div>
+          <div class="frame-detail">2026.03.31 — 鎌倉・陶芸体験</div>
+          <div class="frame-logo">Hareto</div>
+        </div>
+      </div>
+      <div class="ugc-caption">
+        <div class="ugc-caption-label">BIRTHDAY FRAME</div>
+        <div class="ugc-caption-text">予約情報「家族 × 6歳の誕生日」から自動選択。日付・体験名・お祝いテキストが自動入力済み。</div>
+      </div>
+    </div>
+
+    <!-- Anniversary Frame (横長写真対応) -->
+    <div class="ugc-frame">
+      <div class="ugc-photo anniversary" style="display:flex;flex-direction:column;">
+        <div style="padding:12px 12px 0 12px;font-size:11px;letter-spacing:3px;color:#5C3A28;font-weight:600;text-align:center;">A LITTLE BIT OF HARE</div>
+        <div style="margin:10px 12px;flex-shrink:0;border-radius:6px;overflow:hidden;">
+          <div class="ugc-landscape-photo"></div>
+        </div>
+        <div class="ugc-landscape-bottom">
+          <div class="ugc-bottom-occasion">3rd Anniversary</div>
+          <div class="ugc-bottom-detail">2026.04.15 — 鎌倉彫金工房</div>
+          <div class="ugc-bottom-logo">Hareto</div>
+        </div>
+      </div>
+      <div class="ugc-caption">
+        <div class="ugc-caption-label">ANNIVERSARY FRAME（横長写真対応）</div>
+        <div class="ugc-caption-text">横長写真はフレーム上部に配置。下部にオケージョン情報をデザインとして表示。どんな画角でも美しく収まる。</div>
+      </div>
+    </div>
+
+    <!-- Self-Reward Frame (Slideshow) -->
+    <div class="ugc-frame">
+      <div class="ugc-photo reward" style="background:none;">
+        <div class="slideshow-container">
+          <img class="slideshow-media slideshow-active" src="mock_images/slideshow/01.jpg" alt="">
+          <img class="slideshow-media" src="mock_images/slideshow/02.jpg" alt="">
+          <img class="slideshow-media" src="mock_images/slideshow/03.jpg" alt="">
+          <video class="slideshow-media" src="mock_images/slideshow/video01.mp4" muted playsinline></video>
+          <img class="slideshow-media" src="mock_images/slideshow/04.jpg" alt="">
+          <img class="slideshow-media" src="mock_images/slideshow/05.jpg" alt="">
+          <img class="slideshow-media" src="mock_images/slideshow/06.jpg" alt="">
+        </div>
+        <div class="ugc-frame-overlay frame-deco-reward">
+          <div class="frame-border"></div>
+          <div class="frame-top-text">A LITTLE BIT OF HARE</div>
+          <div class="frame-occasion">My Little Reward</div>
+          <div class="frame-detail">2026.05.01 — 北鎌倉 kominka.</div>
+          <div class="frame-logo">Hareto</div>
+        </div>
+        <!-- Progress bar -->
+        <div class="slideshow-progress">
+          <div class="slideshow-progress-bar" id="slideshowProgressBar"></div>
+        </div>
+      </div>
+      <div class="ugc-caption">
+        <div class="ugc-caption-label">REWARD FRAME — AUTO SLIDESHOW</div>
+        <div class="ugc-caption-text">ユーザーが写真・動画を複数アップロード → 自動でスライドショーを生成。フレーム付きで30秒以内に無限ループ再生。</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- Section 3: Model Course -->
+<div class="section">
+  <div class="section-label">SAMPLE 3</div>
+  <h2 class="section-title">モデルコース — 虫食い表示サンプル</h2>
+  <div class="gold-bar"></div>
+  <p class="section-desc">体験を予約したユーザーに「この日のモデルコースを提案します」と表示。コースの構造は見えるが、具体的なスポット名は¥300で開示。「ここまで見えてるなら知りたい」を引き出す設計。</p>
+
+  <div style="background:var(--cream-dark);padding:16px 20px;border-radius:10px;margin-bottom:20px;font-size:13px;color:var(--text-muted);">
+    <strong style="color:var(--text);">予約情報:</strong> 家族（大人2名+6歳1名）× 娘の誕生日 × 14:00〜 鎌倉彫金工房 ペアリング体験<br>
+    <strong style="color:var(--text);">待ち合わせ:</strong> 09:30 鎌倉駅 ｜ <strong style="color:var(--text);">解散:</strong> 18:00 鎌倉駅
+  </div>
+
+  <div class="course-container">
+    <!-- Left: Masked -->
+    <div class="course-col">
+      <div class="course-label">虫食い表示（無料）</div>
+
+      <div class="course-item">
+        <div class="course-dot user"></div>
+        <div>
+          <div class="course-time">09:30</div>
+          <div class="course-content"><span class="spot-name">鎌倉駅到着・待ち合わせ</span></div>
+        </div>
+      </div>
+      <div class="course-item blurred">
+        <div class="course-dot"></div>
+        <div>
+          <div class="course-time">09:45</div>
+          <div class="course-content masked">カフェ ●●●●●● で朝のコーヒー<br><span style="font-size:11px;color:var(--text-light)">★?.? ｜ 駅徒歩?分 ｜ 子連れOK</span></div>
+        </div>
+      </div>
+      <div class="course-item blurred">
+        <div class="course-dot"></div>
+        <div>
+          <div class="course-time">10:30</div>
+          <div class="course-content masked">●●●● 体験（60〜90分）<br><span style="font-size:11px;color:var(--text-light)">★?.? ｜ 6歳OK ｜ ¥?,???</span></div>
+        </div>
+      </div>
+      <div class="course-item">
+        <div class="course-dot user"></div>
+        <div>
+          <div class="course-time">12:30</div>
+          <div class="course-content"><span class="spot-name">小町通りで食べ歩きランチ</span><br><span style="font-size:11px;color:var(--text-light)">エリアのみ表示</span></div>
+        </div>
+      </div>
+      <div class="course-item" style="border:2px solid var(--gold);">
+        <div class="course-dot" style="background:var(--gold)"></div>
+        <div>
+          <div class="course-time">14:00</div>
+          <div class="course-content"><span class="spot-name">鎌倉彫金工房（予約済み体験）</span><br><span style="font-size:11px;color:var(--gold)">ペアリング体験 ｜ 約1.5時間</span></div>
+        </div>
+      </div>
+      <div class="course-item blurred">
+        <div class="course-dot"></div>
+        <div>
+          <div class="course-time">16:00</div>
+          <div class="course-content masked">●●●● で散策（約60分）<br><span style="font-size:11px;color:var(--text-light)">★?.? ｜ ミシュラン掲載 ｜ 子連れ可</span></div>
+        </div>
+      </div>
+      <div class="course-item blurred">
+        <div class="course-dot"></div>
+        <div>
+          <div class="course-time">17:15</div>
+          <div class="course-content masked">カフェ ●●●●●● で休憩<br><span style="font-size:11px;color:var(--text-light)">★?.? ｜ 鎌倉の老舗</span></div>
+        </div>
+      </div>
+      <div class="course-item">
+        <div class="course-dot user"></div>
+        <div>
+          <div class="course-time">18:00</div>
+          <div class="course-content"><span class="spot-name">鎌倉駅で解散</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Arrow -->
+    <div class="course-arrow">
+      <div class="course-arrow-price">¥300</div>
+      <div class="course-arrow-icon">→</div>
+    </div>
+
+    <!-- Right: Full -->
+    <div class="course-col">
+      <div class="course-label full">フル表示（¥300）</div>
+
+      <div class="course-item">
+        <div class="course-dot user"></div>
+        <div>
+          <div class="course-time">09:30</div>
+          <div class="course-content"><span class="spot-name">鎌倉駅到着・待ち合わせ</span></div>
+        </div>
+      </div>
+      <div class="course-item">
+        <div class="course-dot"></div>
+        <div>
+          <div class="course-time">09:45</div>
+          <div class="course-content"><span class="spot-name">THE GOOD GOODIES</span> <span class="ai-badge">AI提案</span><br><span class="spot-score">★4.3 ｜ 駅徒歩1分 ｜ 子連れOK ｜ 朝8時〜</span><br><span style="font-size:11px;color:var(--text-muted)">スペシャルティコーヒーとキャロットケーキ。テイクアウトも可</span></div>
+        </div>
+      </div>
+      <div class="course-item">
+        <div class="course-dot"></div>
+        <div>
+          <div class="course-time">10:30</div>
+          <div class="course-content"><span class="spot-name">kominka. ねりきり細工&抹茶体験</span> <span class="ai-badge">AI提案</span><br><span class="spot-score">★4.8 ｜ 北鎌倉駅徒歩6分 ｜ 6歳OK ｜ ¥3,700</span><br><span style="font-size:11px;color:var(--text-muted)">古民家で季節の和菓子作り。娘さんの誕生日にぴったりの体験</span></div>
+        </div>
+      </div>
+      <div class="course-item">
+        <div class="course-dot user"></div>
+        <div>
+          <div class="course-time">12:30</div>
+          <div class="course-content"><span class="spot-name">小町通りで食べ歩きランチ</span> <span class="ai-badge">AI提案</span><br><span style="font-size:11px;color:var(--text-muted)">コクリコのクレープ（創業50年超）、しらすかまぼこ等。6歳でも食べやすいメニュー多数</span></div>
+        </div>
+      </div>
+      <div class="course-item" style="border:2px solid var(--gold);">
+        <div class="course-dot" style="background:var(--gold)"></div>
+        <div>
+          <div class="course-time">14:00</div>
+          <div class="course-content"><span class="spot-name">鎌倉彫金工房（予約済み体験）</span><br><span style="font-size:11px;color:var(--gold)">ペアリング体験 ｜ 約1.5時間 ｜ 当日持ち帰り可</span></div>
+        </div>
+      </div>
+      <div class="course-item">
+        <div class="course-dot"></div>
+        <div>
+          <div class="course-time">16:00</div>
+          <div class="course-content"><span class="spot-name">報国寺（竹寺）</span> <span class="ai-badge">AI提案</span><br><span class="spot-score">★4.4（719件）｜ ミシュラン三ツ星 ｜ 拝観料¥400</span><br><span style="font-size:11px;color:var(--text-muted)">約2,000本の孟宗竹の庭。竹林の中で抹茶もいただける（¥600）</span></div>
+        </div>
+      </div>
+      <div class="course-item">
+        <div class="course-dot"></div>
+        <div>
+          <div class="course-time">17:15</div>
+          <div class="course-content"><span class="spot-name">カフェ ヴィヴモン ディモンシュ</span> <span class="ai-badge">AI提案</span><br><span class="spot-score">★4.4（鎌倉22位）｜ 駅徒歩2分 ｜ 30周年の老舗</span><br><span style="font-size:11px;color:var(--text-muted)">自家焙煎コーヒーとワッフル。一日の締めにぴったり</span></div>
+        </div>
+      </div>
+      <div class="course-item">
+        <div class="course-dot user"></div>
+        <div>
+          <div class="course-time">18:00</div>
+          <div class="course-content"><span class="spot-name">鎌倉駅で解散</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="course-note">
+    <strong>品質担保:</strong> 各スポットはGoogle口コミ+SNS口コミをAIが解析し、Haretoスコア70点以上のみを提案。公式サイトで営業時間を再検証済み（2026年4月1日時点）。<br>
+    <strong>パーソナライズ:</strong> 「6歳の娘」という情報から、子連れ対応・体験の難易度・移動距離を自動で最適化。
+  </div>
+</div>
+
+<!-- Footer -->
+<div class="footer">
+  Hareto — Product Mock Samples ｜ 株式会社トライブメディア ｜ 2026.04
+</div>
+
+<script>
+(function() {
+  const items = document.querySelectorAll('.slideshow-media');
+  const progressBar = document.getElementById('slideshowProgressBar');
+  if (!items.length) return;
+
+  const IMAGE_DURATION = 2000; // 2 seconds per image
+  let current = 0;
+  let timer = null;
+  let progressTimer = null;
+  let progressStart = 0;
+  let currentDuration = IMAGE_DURATION;
+
+  function updateProgress() {
+    const elapsed = Date.now() - progressStart;
+    const pct = Math.min((elapsed / currentDuration) * 100, 100);
+    progressBar.style.width = pct + '%';
+    if (elapsed < currentDuration) {
+      progressTimer = requestAnimationFrame(updateProgress);
+    }
+  }
+
+  function showNext() {
+    items[current].classList.remove('slideshow-active');
+    // If current was a video, pause it
+    if (items[current].tagName === 'VIDEO') {
+      items[current].pause();
+      items[current].currentTime = 0;
+    }
+
+    current = (current + 1) % items.length;
+    items[current].classList.add('slideshow-active');
+
+    if (progressTimer) cancelAnimationFrame(progressTimer);
+    progressBar.style.width = '0%';
+    progressStart = Date.now();
+
+    if (items[current].tagName === 'VIDEO') {
+      // Play video and wait for it to end
+      const video = items[current];
+      video.currentTime = 0;
+      video.play();
+      currentDuration = (video.duration || 5) * 1000;
+      updateProgress();
+      video.onended = function() {
+        showNext();
+      };
+    } else {
+      currentDuration = IMAGE_DURATION;
+      updateProgress();
+      timer = setTimeout(showNext, IMAGE_DURATION);
+    }
+  }
+
+  // Wait for video metadata to load
+  const videos = document.querySelectorAll('.slideshow-media[src$=".mp4"]');
+  let videosReady = 0;
+  const totalVideos = videos.length;
+
+  function startSlideshow() {
+    // Show first item
+    progressStart = Date.now();
+    currentDuration = IMAGE_DURATION;
+    updateProgress();
+    timer = setTimeout(showNext, IMAGE_DURATION);
+  }
+
+  if (totalVideos === 0) {
+    startSlideshow();
+  } else {
+    videos.forEach(function(v) {
+      v.addEventListener('loadedmetadata', function() {
+        videosReady++;
+        if (videosReady >= totalVideos) startSlideshow();
+      });
+      // Fallback if metadata already loaded
+      if (v.readyState >= 1) {
+        videosReady++;
+        if (videosReady >= totalVideos) startSlideshow();
+      }
+    });
+    // Safety timeout
+    setTimeout(startSlideshow, 3000);
+  }
+})();
+</script>
+</body>
+</html>
